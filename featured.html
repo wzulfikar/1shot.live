@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Tags -->
+  <title>Featured Submissions | SubmitHunt - Premium Product Placement</title>
+  <meta name="title" content="Featured Submissions | SubmitHunt - Premium Product Placement" />
+  <meta name="description"
+    content="Get your product featured prominently on SubmitHunt. Premium placement ensures maximum visibility to our targeted audience of tech enthusiasts, investors, and early adopters." />
+  <meta name="keywords"
+    content="featured product, product placement, startup promotion, product hunt alternative, premium listing, startup visibility, tech product promotion" />
+  <meta name="author" content="SubmitHunt" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="7 days" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://submithunt.com/featured" />
+  <meta property="og:title" content="Featured Submissions | SubmitHunt - Premium Product Placement" />
+  <meta property="og:description"
+    content="Get your product featured prominently on SubmitHunt. Premium placement ensures maximum visibility to our targeted audience of tech enthusiasts, investors, and early adopters." />
+  <meta property="og:image" content="https://submithunt.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SubmitHunt - Featured Product Placement" />
+  <meta property="og:site_name" content="SubmitHunt" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://submithunt.com/featured" />
+  <meta name="twitter:title" content="Featured Submissions | SubmitHunt - Premium Product Placement" />
+  <meta name="twitter:description"
+    content="Get your product featured prominently on SubmitHunt. Premium placement ensures maximum visibility to our targeted audience of tech enthusiasts, investors, and early adopters." />
+  <meta name="twitter:image" content="https://submithunt.com/og-image.png" />
+  <meta name="twitter:image:alt" content="SubmitHunt - Featured Product Placement" />
+  <meta name="twitter:creator" content="@submithunt" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://submithunt.com/featured" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/src/favicon_io/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/src/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/src/favicon_io/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Stylesheets -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="src/style.css" />
+
+  <!-- Poopup Analytics (load only in production to avoid CORS in local dev) -->
+  <script>
+    (function () {
+      const isLocalDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!isLocalDev) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.setAttribute('data-domain', 'submithunt.com');
+        s.src = 'https://poopup.co/js/script.js';
+        document.head.appendChild(s);
+      } else {
+        console.log('Poopup Analytics disabled in local development');
+      }
+    })();
+  </script>
+
+  <!-- Preact CDN -->
+  <script src="https://unpkg.com/preact@10.13.1/dist/preact.min.js"></script>
+  <script src="https://unpkg.com/preact@10.13.1/hooks/dist/hooks.umd.js"></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
+
+  <!-- Structured Data / JSON-LD for WebPage -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Featured Submissions",
+      "description": "Get your product featured prominently on SubmitHunt with premium placement for maximum visibility.",
+      "url": "https://submithunt.com/featured",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SubmitHunt",
+        "url": "https://submithunt.com/"
+      }
+    }
+    </script>
+
+  <!-- Vercel Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!isLocalDev) {
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src = '/_vercel/insights/script.js';
+      document.head.appendChild(script);
+    }
+  </script>
+</head>
+
+<body>
+  <div id="app-root"></div>
+  <script type="importmap">
+      {
+        "imports": {
+          "preact": "https://unpkg.com/preact@10.13.1/dist/preact.module.js",
+          "preact/hooks": "https://unpkg.com/preact@10.13.1/hooks/dist/hooks.module.js",
+          "htm": "https://unpkg.com/htm@3.1.1/dist/htm.module.js",
+          "htm/preact": "https://unpkg.com/htm@3.1.1/preact/index.module.js",
+          "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.4/+esm"
+        }
+      }
+    </script>
+  <script type="module" src="src/featured.js"></script>
+</body>
+
+</html>

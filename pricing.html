@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Pricing | SubmitHunt - Launch Your Startup</title>
+    <meta name="title" content="Pricing | SubmitHunt - Launch Your Startup" />
+    <meta name="description" content="Choose the perfect plan to launch your startup on SubmitHunt. Free and premium options available with high-authority backlinks." />
+    <meta name="keywords" content="startup pricing, product hunt alternative pricing, launch startup cost" />
+    <meta name="author" content="SubmitHunt" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://submithunt.com/pricing" />
+    <meta property="og:title" content="Pricing | SubmitHunt" />
+    <meta property="og:description" content="Choose the perfect plan to launch your startup on SubmitHunt." />
+    <meta property="og:image" content="https://submithunt.com/og-image.png" />
+    
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://submithunt.com/pricing" />
+    <meta name="twitter:title" content="Pricing | SubmitHunt" />
+    <meta name="twitter:description" content="Choose the perfect plan to launch your startup on SubmitHunt." />
+    <meta name="twitter:image" content="https://submithunt.com/og-image.png" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://submithunt.com/pricing" />
+    
+    <!-- Structured Data / JSON-LD for Pricing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Pricing - SubmitHunt",
+      "description": "Choose the perfect plan to launch your startup on SubmitHunt. Free and premium options available.",
+      "url": "https://submithunt.com/pricing",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SubmitHunt",
+        "url": "https://submithunt.com/"
+      },
+      "mainEntity": {
+        "@type": "Product",
+        "name": "SubmitHunt Startup Launch",
+        "description": "Launch your startup and get a 37+ DR backlink",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Launch",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Premium Launch",
+            "price": "5",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Featured Spot",
+            "price": "20",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "20",
+              "priceCurrency": "USD",
+              "billingDuration": "P1W"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/src/favicon_io/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/src/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/src/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    
+    <!-- Poopup Analytics -->
+    <script>
+      (function(){
+        const isLocalDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!isLocalDev) {
+          const s = document.createElement('script');
+          s.defer = true;
+          s.setAttribute('data-domain', 'submithunt.com');
+          s.src = 'https://poopup.co/js/script.js';
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
+    
+    <!-- Preact CDN -->
+    <script src="https://unpkg.com/preact@10.13.1/dist/preact.min.js"></script>
+    <script src="https://unpkg.com/preact@10.13.1/hooks/dist/hooks.umd.js"></script>
+    <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
+    
+    <!-- Vercel Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (!isLocalDev) {
+        const script = document.createElement('script');
+        script.defer = true;
+        script.src = '/_vercel/insights/script.js';
+        document.head.appendChild(script);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app-root"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "preact": "https://unpkg.com/preact@10.13.1/dist/preact.module.js",
+          "preact/hooks": "https://unpkg.com/preact@10.13.1/hooks/dist/hooks.module.js",
+          "htm": "https://unpkg.com/htm@3.1.1/dist/htm.module.js",
+          "htm/preact": "https://unpkg.com/htm@3.1.1/preact/index.module.js",
+          "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.4/+esm"
+        }
+      }
+    </script>
+    <script type="module" src="/src/pricing.js"></script>
+  </body>
+</html>

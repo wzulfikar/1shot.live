@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SubmitHunt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/src/favicon_io/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/src/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/src/favicon_io/favicon-16x16.png" />
+
+    <!-- Meta tags for SEO -->
+    <meta name="description"
+        content="Manage your startup listings on SubmitHunt - the best Product Hunt alternative. Track performance and edit your submissions.">
+    <meta name="keywords" content="startup dashboard, manage listings, product hunt alternative, startup management">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="SubmitHunt">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://submithunt.com/dashboard">
+
+    <!-- Open Graph tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dashboard - SubmitHunt">
+    <meta property="og:description"
+        content="Manage your startup listings on SubmitHunt - the best Product Hunt alternative">
+    <meta property="og:image" content="https://submithunt.com/og-image.png">
+    <meta property="og:url" content="https://submithunt.com/dashboard">
+    <meta property="og:site_name" content="SubmitHunt">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://submithunt.com/dashboard">
+    <meta name="twitter:title" content="Dashboard - SubmitHunt">
+    <meta name="twitter:description" content="Manage your startup listings on SubmitHunt">
+    <meta name="twitter:image" content="https://submithunt.com/og-image.png">
+
+    <style>
+        .brutalist-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .brutalist-shadow-lg {
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .startup-card {
+            transition: transform 0.2s ease;
+        }
+
+        .startup-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="bg-yellow-300 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white border-b-4 border-black p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="/" class="text-2xl font-bold text-black hover:text-gray-700">
+                    <i class="fas fa-rocket mr-2"></i>SubmitHunt
+                </a>
+                <span class="text-gray-600">Dashboard</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="user-email" class="text-gray-700"></span>
+                <button id="logout-btn"
+                    class="px-4 py-2 bg-red-400 border-2 border-black brutalist-shadow hover:bg-red-500 font-bold">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <!-- Auth Check Loading -->
+        <div id="auth-loading" class="text-center py-12">
+            <div class="loading-spinner"></div>
+            <p class="mt-4 text-gray-700">Checking authentication...</p>
+        </div>
+
+        <!-- Not Authenticated -->
+        <div id="not-authenticated" class="hidden text-center py-12">
+            <div class="bg-white border-4 border-black brutalist-shadow-lg p-8 max-w-md mx-auto">
+                <i class="fas fa-lock text-6xl text-gray-400 mb-4"></i>
+                <h2 class="text-2xl font-bold mb-4">Access Denied</h2>
+                <p class="text-gray-700 mb-6">You need to be logged in to access your dashboard.</p>
+                <a href="/"
+                    class="px-6 py-3 bg-blue-400 border-2 border-black brutalist-shadow hover:bg-blue-500 font-bold inline-block">
+                    <i class="fas fa-home mr-2"></i>Go to Homepage
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard-content" class="hidden">
+            <!-- Header -->
+            <div class="bg-white border-4 border-black brutalist-shadow-lg p-6 mb-6">
+                <h1 class="text-3xl font-bold mb-2">
+                    <i class="fas fa-tachometer-alt mr-3"></i>Your Dashboard
+                </h1>
+                <p class="text-gray-700">Manage your startup listings and track their performance</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white border-4 border-black brutalist-shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-rocket text-3xl text-blue-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600">Total Listings</p>
+                            <p id="total-listings" class="text-2xl font-bold">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border-4 border-black brutalist-shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-star text-3xl text-yellow-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600">Featured</p>
+                            <p id="featured-listings" class="text-2xl font-bold">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border-4 border-black brutalist-shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-calendar text-3xl text-green-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600">This Month</p>
+                            <p id="monthly-listings" class="text-2xl font-bold">-</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border-4 border-black brutalist-shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-heart text-3xl text-red-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600">Upvoted</p>
+                            <p id="upvoted-count" class="text-2xl font-bold">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listings Section -->
+            <div class="bg-white border-4 border-black brutalist-shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">
+                        <i class="fas fa-list mr-2"></i>Your Listings
+                    </h2>
+                    <a href="/"
+                        class="px-4 py-2 bg-green-400 border-2 border-black brutalist-shadow hover:bg-green-500 font-bold">
+                        <i class="fas fa-plus mr-2"></i>Add New Listing
+                    </a>
+                </div>
+
+                <!-- Loading State -->
+                <div id="listings-loading" class="text-center py-8">
+                    <div class="loading-spinner"></div>
+                    <p class="mt-4 text-gray-700">Loading your listings...</p>
+                </div>
+
+                <!-- No Listings -->
+                <div id="no-listings" class="hidden text-center py-12">
+                    <i class="fas fa-inbox text-6xl text-gray-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">No Listings Yet</h3>
+                    <p class="text-gray-700 mb-6">You haven't submitted any startups yet. Get started by adding your
+                        first listing!</p>
+                    <a href="/"
+                        class="px-6 py-3 bg-blue-400 border-2 border-black brutalist-shadow hover:bg-blue-500 font-bold inline-block">
+                        <i class="fas fa-rocket mr-2"></i>Submit Your First Startup
+                    </a>
+                </div>
+
+                <!-- Listings Grid -->
+                <div id="listings-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Listings will be populated here -->
+                </div>
+            </div>
+
+            <!-- Upvoted Startups Section -->
+            <div class="bg-white border-4 border-black brutalist-shadow-lg p-6 mt-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">
+                        <i class="fas fa-heart mr-2 text-red-500"></i>Your Upvoted Startups
+                    </h2>
+                    <span class="text-sm text-gray-600">You can upvote once per day</span>
+                </div>
+
+                <!-- Upvoted Startups Grid -->
+                <div id="upvoted-startups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Upvoted startups will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div
+            class="bg-white border-4 border-black brutalist-shadow-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">
+                    <i class="fas fa-edit mr-2"></i>Edit Listing
+                </h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2" for="edit-title">
+                        Product Name *
+                    </label>
+                    <input type="text" id="edit-title" name="title" required
+                        class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2" for="edit-url">
+                        Website URL *
+                    </label>
+                    <input type="url" id="edit-url" name="url" required
+                        class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2" for="edit-description">
+                        Description
+                    </label>
+                    <textarea id="edit-description" name="description" rows="4"
+                        class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:border-blue-500"
+                        placeholder="Describe your startup..."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2" for="edit-slug">
+                        Slug *
+                    </label>
+                    <input type="text" id="edit-slug" name="slug" required
+                        class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:border-blue-500"
+                        placeholder="your-startup-name">
+                    <p class="text-sm text-gray-600 mt-1">This will be your startup's URL:
+                        submithunt.com/startup/your-slug</p>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancel-edit"
+                        class="px-4 py-2 bg-gray-400 border-2 border-black brutalist-shadow hover:bg-gray-500 font-bold">
+                        Cancel
+                    </button>
+                    <button type="submit" id="save-changes"
+                        class="px-4 py-2 bg-blue-400 border-2 border-black brutalist-shadow hover:bg-blue-500 font-bold">
+                        <i class="fas fa-save mr-2"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/config.js"></script>
+    <script type="module" src="/src/lib/auth.js"></script>
+    <script type="module" src="/src/lib/supabase-client.js"></script>
+    <script type="module" src="/src/dashboard.js"></script>
+</body>
+
+</html>

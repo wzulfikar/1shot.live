@@ -1,39 +1,24 @@
+import { supabaseClient } from '../lib/supabase-client.js';
+import { trackEvent, ANALYTICS_EVENTS } from '../lib/analytics.js';
+
 export const SubmitGameForm = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
     url: "",
     xProfile: "",
-    gameName: "",
+    projectName: "",
     description: "",
     slug: "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [turnstileToken, setTurnstileToken] = useState(null);
 
   useEffect(() => {
-    // Load Turnstile script when component mounts
-    const script = document.createElement("script");
-    script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad";
-    script.async = true;
-
-    // Define the callback function that Turnstile will call
-    window.onTurnstileLoad = () => {
-      window.turnstile.render(".cf-turnstile", {
-        sitekey: PUBLIC_ENV.turnstileSiteKey,
-        theme: "light",
-        callback: function (token) {
-          setTurnstileToken(token);
-        },
-      });
-    };
-
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-      delete window.onTurnstileLoad;
-    };
+    if (!isOpen) return;
+    
+    // Track form open event
+    trackEvent(ANALYTICS_EVENTS.SUBMIT_FORM_OPEN);
+    
+    // Removed Turnstile captcha integration
   }, [isOpen]); // Re-run when modal opens
 
   const handleChange = (e) => {
@@ -45,43 +30,61 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    
+    // Track form submission attempt
+    trackEvent(ANALYTICS_EVENTS.SUBMIT_FORM_SUBMIT, {
+      hasUrl: !!formData.url,
+      hasName: !!formData.projectName,
+      hasDescription: !!formData.description
+    });
 
     try {
-      if (!turnstileToken) {
-        throw new Error(
-          "Please complete the Turnstile challenge. If it's not showing, please refresh the page."
-        );
-      }
 
-      // Submit to Edge Function
-      const response = await fetch(
-        `${PUBLIC_ENV.supabaseUrl}/functions/v1/submit-game`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
+      // Initialize Supabase client
+      const supabase = supabaseClient();
+
+      // Submit to Supabase directly
+      const { data, error } = await supabase
+        .from('games')
+        .insert([
+          {
+            title: formData.projectName,
+            url: formData.url,
+            description: formData.description,
+            slug: formData.slug,
+            author: {
+              name: formData.xProfile,
+              profile_url: `https://x.com/${formData.xProfile}`,
+              avatar: `https://unavatar.io/twitter/${formData.xProfile}`,
+            },
           },
-          body: JSON.stringify({
-            ...formData,
-            turnstileToken,
-          }),
-        }
-      );
+        ])
+        .select()
+        .single();
 
-      const data = await response.json();
-      if (!data.success) {
-        throw new Error(data.error || "Failed to submit game");
+      if (error) {
+        // Track submission error
+        trackEvent(ANALYTICS_EVENTS.SUBMIT_FORM_ERROR, {
+          errorType: 'supabase_error',
+          errorMessage: error.message
+        });
+        throw new Error(error.message || "Failed to submit startup");
       }
 
-      // Reset form
-      setFormData({ url: "", xProfile: "", gameName: "", description: "", slug: "" });
-      setTurnstileToken(null);
-      // Reset the widget
-      window.turnstile.reset();
-      onClose();
+      // Track successful submission
+      trackEvent(ANALYTICS_EVENTS.SUBMIT_FORM_SUCCESS, {
+        projectName: formData.projectName
+      });
       
       // Trigger refresh of games list
       window.dispatchEvent(new Event("refresh-games"));
+      
+      // IMPORTANT: Redirect to success page immediately before any state updates
+      // that might prevent the redirect from happening
+      window.location.href = 'success.html';
+      
+      // These state updates won't actually happen because we're redirecting
+      setFormData({ url: "", xProfile: "", projectName: "", description: "", slug: "" });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -93,10 +96,14 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
 
   return html`
     <div
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 overflow-y-auto"
+      onClick=${(e) => {
+        // Close modal when clicking the backdrop
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div
-        class="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 w-full max-w-md rounded relative"
+        class="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 w-full max-w-md rounded relative my-8 max-h-[90vh] overflow-y-auto"
       >
         <button
           onClick=${onClose}
@@ -106,7 +113,12 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
           <i class="fas fa-times text-xl"></i>
         </button>
 
-        <h2 class="text-2xl font-bold mb-4 text-black">Submit Your Game</h2>
+        <h2 class="text-2xl font-bold mb-2 text-black">Submit Your Project</h2>
+        <div class="mb-4 bg-yellow-300 p-3 border border-black rounded">
+          <p class="font-bold flex items-center">
+            <span class="mr-2">🚀</span> Launch Today, Get a 37+ DR Backlink
+          </p>
+        </div>
 
         ${error &&
         html`
@@ -117,15 +129,15 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
 
         <form onSubmit=${handleSubmit}>
           <div class="mb-4">
-            <label class="block text-black font-bold mb-2" for="gameName">
-              Game Name
+            <label class="block text-black font-bold mb-2" for="projectName">
+              Project Name
             </label>
             <input
               type="text"
-              id="gameName"
-              name="gameName"
-              placeholder="My Awesome Game"
-              value=${formData.gameName}
+              id="projectName"
+              name="projectName"
+              placeholder="My Awesome Project"
+              value=${formData.projectName}
               onChange=${handleChange}
               class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:ring-2 focus:ring-blue-400"
               required
@@ -134,7 +146,7 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
 
           <div class="mb-4">
             <label class="block text-black font-bold mb-2" for="url">
-              Game URL
+              Startup URL
             </label>
             <input
               type="url"
@@ -143,7 +155,7 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
               value=${formData.url}
               onChange=${handleChange}
               class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="https://mygame.com"
+              placeholder="https://myproject.com"
               required
             />
           </div>
@@ -159,11 +171,11 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
               value=${formData.slug}
               onChange=${handleChange}
               class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="my-awesome-game"
+              placeholder="my-awesome-project"
               required
             />
             <div class="text-sm text-gray-500 mt-2">
-              A unique identifier for your game that will be used in the URL (e.g. 1shot.live/#my-game)
+              A unique identifier for your project that will be used in the URL (e.g. submit-hunt/#my-project)
             </div>
           </div>
 
@@ -178,7 +190,7 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
               value=${formData.description}
               onChange=${handleChange}
               class="w-full px-3 py-2 border-2 border-black focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="A short description of the game"
+              placeholder="A short description of the startup"
             />
           </div>
 
@@ -197,16 +209,14 @@ export const SubmitGameForm = ({ isOpen, onClose }) => {
               required
             />
             <div class="text-sm text-gray-500 mt-2">
-              We need your X username so we know the creator of the game. If you
-              don't use X and want to add your game, please open a PR in Github.
+              We need your X username so we know the creator of the startup. If you
+              don't use X and want to add your startup, please open a PR in Github.
             </div>
           </div>
 
           <div class="mb-6">
             <div
               class="cf-turnstile"
-              data-sitekey="${PUBLIC_ENV.turnstileSiteKey}"
-              data-theme="light"
             ></div>
           </div>
 

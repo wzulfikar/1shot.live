@@ -1,10 +1,13 @@
 {
-  "name": "1shot.live",
+  "name": "submit-hunt",
   "scripts": {
     "dev": "npx live-server",
     "supabase:typegen": "bunx supabase gen types --lang=typescript --local > supabase/database-generated.types.ts"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "^2.49.1"
+    "@supabase/supabase-js": "^2.57.4"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
   }
 }

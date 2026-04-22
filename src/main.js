@@ -1,5 +1,6 @@
 // @ts-nocheck
 
+// Import Preact and hooks directly from CDN
 import {
   h,
   render,
@@ -15,7 +16,28 @@ import htm from "https://unpkg.com/htm@3.1.1/dist/htm.module.js";
 // Import our root App component
 import { App } from "./components/app.js";
 
-// Make these available globally for our components
+// =========================================
+// ANALYTICS IMPLEMENTATION
+// =========================================
+// Import analytics module
+import { trackPageView, trackEvent, ANALYTICS_EVENTS } from './lib/analytics.js';
+
+// Make analytics available globally
+window.ANALYTICS_EVENTS = ANALYTICS_EVENTS;
+window.trackPageView = trackPageView;
+window.trackEvent = trackEvent;
+
+// Initialize analytics and track initial page view
+if (typeof window !== 'undefined') {
+  // Track page view
+  trackPageView();
+}
+
+// Import auth service and make it globally available
+import { auth } from './lib/auth.js';
+window.auth = auth;
+
+// Make Preact and hooks available globally for our components
 window.h = h;
 window.useState = useState;
 window.useEffect = useEffect;
@@ -23,12 +45,16 @@ window.useRef = useRef;
 window.useMemo = useMemo;
 window.html = htm.bind(h);
 
+// Import configuration
+import { config } from './config.js';
+
+// Public environment variables
 window.PUBLIC_ENV = {
-  supabaseUrl: "https://rzmykjpcnmriyhnevune.supabase.co",
-  supabaseKey:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6bXlranBjbm1yaXlobmV2dW5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDA2OTg2NjEsImV4cCI6MjA1NjI3NDY2MX0.nlS-vjJTRz5ot2eaDkkR6e6pa-gTNXMsg3xiEwCOGJ0",
-  turnstileSiteKey: "0x4AAAAAAA-9NQ4RRGfU8-HV",
+  supabaseUrl: config.supabase.url,
+  supabaseKey: config.supabase.anonKey,
+  turnstileSiteKey: config.turnstile?.siteKey || "0x4AAAAAAA_Rl5VDA4u6EMKm",
 };
+
 
 // Render the App component
 render(html`<${App} />`, document.getElementById("app-root"));

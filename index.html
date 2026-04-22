@@ -3,24 +3,197 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>1shot.live - AI-Built Games Directory</title>
-    <meta name="description" content="A directory of games built with AI" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Submit Your Startup | SubmitHunt - Best Product Hunt Alternative</title>
+    <meta name="title" content="Submit Your Startup | SubmitHunt - Best Product Hunt Alternative" />
+    <meta name="description" content="Submit your startup to SubmitHunt, the leading Product Hunt alternative. Launch your startup, get featured, and receive a 37+ DR backlink to boost your SEO. Perfect for indie hackers and tech founders." />
+    <meta name="keywords" content="submit your startup, product hunt alternatives, startup submission, launch your startup, startup directory, tech startups, indie hackers, SaaS directory, startup showcase, tech innovation, product launch platform" />
+    <meta name="author" content="SubmitHunt" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://submithunt.com/" />
+    <meta property="og:title" content="Submit Your Startup | SubmitHunt - Best Product Hunt Alternative" />
+    <meta property="og:description" content="Submit your startup to SubmitHunt, the leading Product Hunt alternative. Launch your startup, get featured, and receive a 37+ DR backlink to boost your SEO. Perfect for indie hackers and tech founders." />
+    <meta property="og:image" content="https://submithunt.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SubmitHunt - Discover Startups and AI projects" />
+    <meta property="og:site_name" content="SubmitHunt" />
+    <meta property="og:locale" content="en_US" />
+    
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://submithunt.com/" />
+    <meta name="twitter:title" content="Submit Your Startup | SubmitHunt - Best Product Hunt Alternative" />
+    <meta name="twitter:description" content="Submit your startup to SubmitHunt, the leading Product Hunt alternative. Launch your startup, get featured, and receive a 37+ DR backlink to boost your SEO. Perfect for indie hackers and tech founders." />
+    <meta name="twitter:image" content="https://submithunt.com/og-image.png" />
+    <meta name="twitter:image:alt" content="SubmitHunt - Discover Startups and AI projects" />
+    <meta name="twitter:creator" content="@submithunt" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://submithunt.com/" />
+    
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/src/favicon_io/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/src/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/src/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Stylesheets -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="/src/style.css" />
+    
+    <!-- Poopup Analytics (load only in production to avoid CORS in local dev) -->
+    <script>
+      (function(){
+        const isLocalDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!isLocalDev) {
+          const s = document.createElement('script');
+          s.defer = true;
+          s.setAttribute('data-domain', 'submithunt.com');
+          s.src = 'https://poopup.co/js/script.js';
+          document.head.appendChild(s);
+        } else {
+          console.log('Poopup Analytics disabled in local development');
+        }
+      })();
+    </script>
+    
+    
     <!-- Preact CDN -->
     <script src="https://unpkg.com/preact@10.13.1/dist/preact.min.js"></script>
     <script src="https://unpkg.com/preact@10.13.1/hooks/dist/hooks.umd.js"></script>
     <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
-    <!-- Supabase CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.4/dist/umd/supabase.min.js"></script>
-    <link rel="stylesheet" href="src/style.css" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💥</text></svg>"
-    />
+    
+    <!-- Supabase is loaded via ESM import map below; remove UMD to avoid multiple clients in same context -->
+    
+    <!-- Vercel Analytics - Hybrid Implementation for both local dev and production -->
+    <script>
+      // Initialize Vercel Analytics placeholder function
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      
+      // Detect if we're in a local development environment
+      const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      
+      // Only load the script in production or use a mock in development
+      if (!isLocalDev) {
+        // In production, load the official Vercel Analytics script
+        const script = document.createElement('script');
+        script.defer = true;
+        script.src = '/_vercel/insights/script.js';
+        document.head.appendChild(script);
+      } else {
+        // In development, use a mock implementation
+        console.log('Vercel Analytics: Using development mock');
+        window.va = function(command, params) {
+          console.log(`Vercel Analytics (dev mock): ${command}`, params || '');
+        };
+      }
+    </script>
+    
+    <!-- Structured Data / JSON-LD for WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SubmitHunt - Product Hunt Alternative",
+      "url": "https://submithunt.com/",
+      "description": "Submit your startup to SubmitHunt, the leading Product Hunt alternative for launching startups and getting discovered by investors and early adopters",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://submithunt.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "sameAs": [
+        "https://twitter.com/submithunt",
+        "https://www.linkedin.com/company/submithunt"
+      ]
+    }
+    </script>
+    
+    <!-- Structured Data / JSON-LD for Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SubmitHunt",
+      "url": "https://submithunt.com/",
+      "logo": "https://submithunt.com/logo.png",
+      "image": "https://submithunt.com/og-image.png",
+      "description": "A leading Product Hunt alternative for submitting your startup and getting discovered by investors and early adopters",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hello@submithunt.com"
+      }
+    }
+    </script>
+    
+    <!-- Structured Data / JSON-LD for CollectionPage and FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Submit Your Startup - Product Hunt Alternative",
+      "description": "Submit your startup to our platform, a leading Product Hunt alternative for launching and showcasing innovative startups and AI projects",
+      "url": "https://submithunt.com/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SubmitHunt",
+        "url": "https://submithunt.com/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Startup Submissions and Product Hunt Alternatives"
+      }
+    }
+    </script>
+    <!-- FAQ Structured Data for SEO -->  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How do I submit my startup to SubmitHunt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click on the 'Submit Your Startup' button, fill out the form with your startup details, and choose between our free or premium submission options."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Is SubmitHunt a good alternative to Product Hunt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, SubmitHunt is an excellent Product Hunt alternative that offers startup founders a platform to showcase their products, receive valuable feedback, and gain exposure to investors and early adopters."
+        }
+      }, {
+        "@type": "Question",
+        "name": "What benefits do I get from submitting my startup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you submit your startup to SubmitHunt, you receive exposure to our targeted audience of tech enthusiasts and investors, plus a high-authority 37+ DR backlink to boost your SEO."
+        }
+      }, {
+        "@type": "Question",
+        "name": "What makes SubmitHunt different from other startup submission platforms?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unlike other platforms including Product Hunt, SubmitHunt offers guaranteed exposure, high-quality backlinks, and a streamlined submission process designed specifically for startup founders and indie hackers."
+        }
+      }]
+    }
+    </script>
   </head>
   <body>
     <div id="app-root"></div>
@@ -29,11 +202,12 @@
         "imports": {
           "preact": "https://unpkg.com/preact@10.13.1/dist/preact.module.js",
           "preact/hooks": "https://unpkg.com/preact@10.13.1/hooks/dist/hooks.module.js",
+          "htm": "https://unpkg.com/htm@3.1.1/dist/htm.module.js",
           "htm/preact": "https://unpkg.com/htm@3.1.1/preact/index.module.js",
           "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.4/+esm"
         }
       }
     </script>
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
